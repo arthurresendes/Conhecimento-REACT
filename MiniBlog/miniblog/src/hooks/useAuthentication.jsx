@@ -15,22 +15,19 @@ export const useAuthentication = () => {
         }
     }
 
-
     const createUser = async (data) => {
         checkIfIsCancelled()
         setLoading(true)
         setErrror(null)
         try {
             const { user } = await createUserWithEmailAndPassword(auth, data.email, data.password)
-
             await updateProfile(user, { displayName: data.displayName })
-
             setLoading(false)
-
             return user
         } catch (error) {
             console.log(error.message)
             console.log(typeof error.message)
+
             let systemErrorMessage
             if (error.message.includes('Password')) {
                 systemErrorMessage = 'A senha precisa conter pelo menos 6 caracteres'
