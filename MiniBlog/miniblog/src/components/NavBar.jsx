@@ -6,6 +6,7 @@ import { useAuthValue } from '../../context/AuthContext'
 
 const NavBar = () => {
     const { user } = useAuthValue()
+    const { logout } = useAuthentication()
     return (
         <nav className={styles.navbar}>
             <NavLink to='/' className={styles.brand}>
@@ -16,14 +17,14 @@ const NavBar = () => {
                     <NavLink to='/' className={({ isActive }) => (isActive ? styles.active : '')}>Home</NavLink>
                 </li>
                 {!user && (
-                    <div>
+                    <>
                         <li>
                             <NavLink to='/login' className={({ isActive }) => (isActive ? styles.active : '')}>Entrar</NavLink>
                         </li>
                         <li>
                             <NavLink to='/register' className={({ isActive }) => (isActive ? styles.active : '')}>Cadastrar</NavLink>
                         </li>
-                    </div>
+                    </>
                 )}
                 {user && (
                     <>
@@ -38,6 +39,11 @@ const NavBar = () => {
                 <li>
                     <NavLink to='/about' className={({ isActive }) => (isActive ? styles.active : '')}>Sobre</NavLink>
                 </li>
+                {user && (
+                    <li>
+                        <button onClick={logout}>Sair</button>
+                    </li>
+                )}
             </ul>
         </nav>
     )
