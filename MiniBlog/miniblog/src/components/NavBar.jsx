@@ -28,7 +28,7 @@ const NavBar = () => {
                 {user && (
                     <>
                         <li>
-                            <NavLink to='/posts/create' className={({ isActive }) => (isActive ? styles.active : '')}>Novo post</NavLink>
+                            <NavLink to='/post/create' className={({ isActive }) => (isActive ? styles.active : '')}>Novo post</NavLink>
                         </li>
                         <li>
                             <NavLink to='/dashboard' className={({ isActive }) => (isActive ? styles.active : '')}>Dashboard</NavLink>
@@ -36,7 +36,7 @@ const NavBar = () => {
                     </>
                 )}
                 <li>
-                    <NavLink to='/about' className={({ isActive }) => (isActive ? styles.active : '')}>About</NavLink>
+                    <NavLink to='/about' className={({ isActive }) => (isActive ? styles.active : '')}>Sobre</NavLink>
                 </li>
             </ul>
         </nav>
