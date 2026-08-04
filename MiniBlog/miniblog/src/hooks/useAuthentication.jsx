@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { db } from '../firebase/config'
 
 export const useAuthentication = () => {
-    const [error, setErrror] = useState(null)
+    const [error, setError] = useState(null)
     const [loading, setLoading] = useState(null)
     const [cancelled, setCancelled] = useState(false)
 
@@ -18,7 +18,7 @@ export const useAuthentication = () => {
     const createUser = async (data) => {
         checkIfIsCancelled()
         setLoading(true)
-        setErrror(null)
+        setError(null)
         try {
             const { user } = await createUserWithEmailAndPassword(auth, data.email, data.password)
             await updateProfile(user, { displayName: data.displayName })
@@ -37,12 +37,38 @@ export const useAuthentication = () => {
                 systemErrorMessage = 'Ocorreu um erro, por favor tenta mais tarde'
             }
             setLoading(false)
-            setErrror(systemErrorMessage)
+            setError(systemErrorMessage)
         }
     }
 
     const logout = () => {
+        checkIfIsCancelled()
         signOut(auth)
+    }
+
+    const login = async (data) => {
+        checkIfIsCancelled()
+        setLoading(true)
+        setError('')
+
+        try {
+            await signInWithEmailAndPassword(auth, data.email, data.password)
+        } catch (error) {
+            let systemErrorMessage
+            if (error.code === 'auth/invalid-credential') {
+                systemErrorMessage = 'Erro ao entrar, tente novamente'
+            } else if (error.message.includes('user-not-found') || error.code === 'auth/user-not-found') {
+                systemErrorMessage = 'Usuário não encontrado'
+            } else if (error.message.includes('wrong-password') || error.code === 'auth/wrong-password') {
+                systemErrorMessage = 'Senha incorreta'
+            } else {
+                systemErrorMessage = 'Ocorreu um erro, tente mais tarde'
+            }
+
+            setError(systemErrorMessage)
+        } finally {
+            setLoading(false)
+        }
     }
 
     useEffect(() => {
@@ -50,6 +76,6 @@ export const useAuthentication = () => {
     }, [])
 
     return {
-        auth, createUser, error, loading, logout
+        auth, createUser, error, loading, logout, login
     }
 }
