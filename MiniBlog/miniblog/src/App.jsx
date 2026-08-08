@@ -6,7 +6,7 @@ import NavBar from "./components/NavBar"
 import Footer from "./components/Footer"
 import Register from "./pages/Register/Register"
 import Login from "./pages/Login/Login"
-import { AuthProvider } from "../context/AuthContext"
+import { AuthProvider } from '../src/context/AuthContext'
 import { onAuthStateChanged } from "firebase/auth"
 import { useState, useEffect, use } from "react"
 import { useAuthentication } from "./hooks/useAuthentication"
