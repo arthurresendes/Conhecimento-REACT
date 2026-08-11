@@ -38,7 +38,7 @@ export const useInsertDocument = (docCollection) => {
         try {
             const newDocument = { ...document, createdAt: Timestamp.now() }
             const insertDocument = await addDoc(
-                collection(db, collection),
+                collection(db, docCollection),
                 newDocument
             )
             checkCancelBeforeDispatch({
