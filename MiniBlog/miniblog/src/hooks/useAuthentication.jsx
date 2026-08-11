@@ -6,7 +6,7 @@ export const useAuthentication = () => {
     const [error, setError] = useState(null)
     const [loading, setLoading] = useState(null)
     const [cancelled, setCancelled] = useState(false)
-
+    // Método do firebase de auth
     const auth = getAuth()
 
     function checkIfIsCancelled() {
@@ -14,7 +14,7 @@ export const useAuthentication = () => {
             return;
         }
     }
-
+    // Criação de user, passando o auth, email e password
     const createUser = async (data) => {
         checkIfIsCancelled()
         setLoading(true)
@@ -41,11 +41,12 @@ export const useAuthentication = () => {
         }
     }
 
+    //Deslogando com o signOut metodo do firebase, deslogando o auth
     const logout = () => {
         checkIfIsCancelled()
         signOut(auth)
     }
-
+    //Verifica se esta logado com o metodo do firebase signInWithEmailAndPassword
     const login = async (data) => {
         checkIfIsCancelled()
         setLoading(true)

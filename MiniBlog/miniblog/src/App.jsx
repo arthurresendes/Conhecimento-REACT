@@ -16,9 +16,9 @@ import Dashboard from "./pages/Dashboard/Dashboard"
 function App() {
   const [user, setUser] = useState(undefined)
   const { auth } = useAuthentication()
-
   const loadingUser = user === undefined
 
+  // Verifica se a auth mudou
   useEffect(() => {
     onAuthStateChanged(auth, (user) => {
       setUser(user)

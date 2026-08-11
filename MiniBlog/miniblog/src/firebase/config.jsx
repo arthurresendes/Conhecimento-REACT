@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
+// Configurações base que o firebase da quando cria
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
     authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
@@ -10,8 +11,9 @@ const firebaseConfig = {
     appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
+// Inicialização do app
 const app = initializeApp(firebaseConfig);
-
+// Conexão com o firestore(banco de dados utilizado), passando o app 
 const db = getFirestore(app);
-
+// exporta o db para uso
 export { db };

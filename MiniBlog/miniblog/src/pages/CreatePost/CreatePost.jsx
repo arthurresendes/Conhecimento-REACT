@@ -24,17 +24,18 @@ const CreatePost = () => {
             setFormError('Imagem precisa ser uma URL')
         }
 
+        // Pega as tags faz um split por virgula e mapea todas as tags para lowerCase
         const tagsArrays = tags.split(',').map((tage) => tage.trim().toLowerCase())
         if (!title || !image || !tags || !body) {
             setFormError('Por favor, preencha todos os campos!')
         }
         if (formError) return;
-
+        // Inserindo documento
         insertDocument({ title, image, body, tagsArrays, uid: user.uid, createdBy: user.displayName })
-
+        // Depois da insercção navegamos para home
         navigate('/')
-
     }
+
     return (
         <div className={styles.create_post}>
             <h2>Criar post</h2>

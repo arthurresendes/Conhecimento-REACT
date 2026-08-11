@@ -7,7 +7,7 @@ const Login = () => {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [error, setError] = useState('')
-
+    // login para validar informações
     const { login, error: authError, loading } = useAuthentication()
 
     const handleSubmit = async (e) => {

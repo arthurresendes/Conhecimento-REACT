@@ -5,8 +5,8 @@ import { useAuthentication } from '../hooks/useAuthentication'
 import { useAuthValue } from '../context/AuthContext'
 
 const NavBar = () => {
-    const { user } = useAuthValue()
-    const { logout } = useAuthentication()
+    const { user } = useAuthValue() // Para verificar se tem user 
+    const { logout } = useAuthentication() // Deslogar da conta
     return (
         <nav className={styles.navbar}>
             <NavLink to='/' className={styles.brand}>
