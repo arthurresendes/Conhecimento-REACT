@@ -13,11 +13,27 @@ const CreatePost = () => {
     const [formError, setFormError] = useState('')
     const { insertDocument, response } = useInsertDocument('posts')
     const { user } = useAuthValue()
+    const navigate = useNavigate()
 
     const handleSubmit = (e) => {
         e.preventDefault()
         setFormError('')
-        insertDocument({ title, image, body, tags, uid: user.uid, createdBy: user.displayName })
+        try {
+            new URL(image)
+        } catch (error) {
+            setFormError('Imagem precisa ser uma URL')
+        }
+
+        const tagsArrays = tags.split(',').map((tage) => tage.trim().toLowerCase())
+        if (!title || !image || !tags || !body) {
+            setFormError('Por favor, preencha todos os campos!')
+        }
+        if (formError) return;
+
+        insertDocument({ title, image, body, tagsArrays, uid: user.uid, createdBy: user.displayName })
+
+        navigate('/')
+
     }
     return (
         <div className={styles.create_post}>
@@ -45,6 +61,7 @@ const CreatePost = () => {
                     <button className='btn'>Cadastrar</button>
                     : <button className='btn' disabled>Aguarde..</button>}
                 {response.error && <p className='error'>{response.error}</p>}
+                {formError && <p className='error'>{formError}</p>}
             </form>
         </div>
     )
