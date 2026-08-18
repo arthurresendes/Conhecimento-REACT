@@ -7,19 +7,23 @@ import PostDetail from '../../components/PostDetail'
 
 
 const Home = () => {
+    const navigate = useNavigate()
     const [query, setQuery] = useState('')
     const { documents: posts, loading } = useFetchDocument("posts")
 
     const handleSubmit = (e) => {
         e.preventDefault()
+        if (query) {
+            return navigate(`/search?q=${query}`)
+        }
     }
 
     return (
         <div className={styles.home}>
             <h1>Veja nossos posts mais recenters</h1>
-            <form action="" className={styles.search_form}>
+            <form onSubmit={handleSubmit} className={styles.search_form}>
                 <input type="text" name="" id="" placeholder='Busque por tags' onChange={(e) => setQuery(e.target.value)} value={query} />
-                <button className='btn btn-dark'>Pesquisar</button>
+                <button className='btn btn-dark' type='submit'>Pesquisar</button>
             </form>
             <div>
                 {loading && <p>Carregando...</p>}

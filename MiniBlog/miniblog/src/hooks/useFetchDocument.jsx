@@ -16,7 +16,11 @@ export const useFetchDocument = (docCollection, search = null, uid = null) => {
             const collectionRef = await collection(db, docCollection)
             try {
                 let q
-                q = await query(collectionRef, orderBy('createdAt', 'desc'))
+                if (search) {
+                    q = await query(collectionRef, where("tagsArrays", "array-contains", search), orderBy('createdAt', 'desc'))
+                } else {
+                    q = await query(collectionRef, orderBy('createdAt', 'desc'))
+                }
                 await onSnapshot(q, (querySnapShot) => {
                     setDocuments(querySnapShot.docs.map((doc) => ({
                         id: doc.id,
