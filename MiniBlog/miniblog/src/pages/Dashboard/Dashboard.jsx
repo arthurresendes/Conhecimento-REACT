@@ -2,14 +2,13 @@ import { Link } from 'react-router-dom'
 import styles from './Dashboard.module.css'
 import { useAuthValue } from '../../context/AuthContext'
 import { useFetchDocument } from '../../hooks/useFetchDocument'
+import { useDeleteDocument } from '../../hooks/useDeleteDocument'
 
 const Dashboard = () => {
     const { user } = useAuthValue()
     const uid = user.uid
     const { documents: posts, loading } = useFetchDocument("posts", null, uid)
-    const deleteDocument = (id) => {
-        console.log(id)
-    }
+    const { deleteDocument } = useDeleteDocument("posts")
 
     if (loading) {
         <p>Carregando....</p>
